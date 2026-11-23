@@ -630,6 +630,11 @@ details p { padding: 0 0 22px; color: var(--muted); max-width: 62ch; }
 .result .rec small { font-family: var(--f-display); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
 .result .rec strong { font-family: var(--f-display); font-size: 30px; font-weight: 840; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
 .result .rec p { color: var(--muted); font-size: 15px; }
+.survey--cal { width: min(900px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.survey--cal .survey-foot { display: none; }
+.survey--cal .survey-inner { max-height: calc(100dvh - 24px); }
+.cal-embed { background: #fff; border-radius: var(--r-card); overflow: hidden; }
+.cal-embed iframe { display: block; width: 100%; min-height: 720px; border: 0; }
 .result pre { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); background: rgba(16,11,24,.6); border: 1px dashed var(--line-dark); border-radius: var(--r-ctrl); padding: 12px; overflow-x: auto; max-height: 180px; }
 .result summary { font-size: 14px; padding: 8px 0; font-family: var(--f-body); font-weight: 500; color: var(--muted); }
 .result summary::after { top: 2px; font-size: 20px; }
@@ -692,7 +697,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
         <h1 class="h1" id="hero-title">Ti insegno l'AI. Oppure la uso io <span class="accent">per te.</span></h1>
         <p class="lead">Corsi, formazione su misura, affiancamento e gestione completa dei contenuti. Scegli quanto vuoi fare da solo: io e il mio team pensiamo al resto.</p>
         <div class="cta-row">
-          <button class="btn btn--lime" type="button" data-survey="generale" data-magnet>Trova il servizio giusto <span class="arrow">→</span></button>
+          <button class="btn btn--lime" type="button" data-survey="generale" data-magnet>Prenota una call <span class="arrow">→</span></button>
           <a class="btn btn--ghost" href="#servizi">Guarda i servizi</a>
         </div>
         <p class="hero-note">Quattro domande, due minuti. Alla fine scegli tu se fissare la call.</p>
@@ -807,7 +812,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
         </ul>
         <p class="quote-mini">Esempio: percorso personalizzato da 10 sessioni per una professionista che vuole usare l'AI nel suo personal brand.</p>
         <div class="cta-row">
-          <button class="btn btn--lime" type="button" data-survey="formazione">Richiedi un percorso su misura <span class="arrow">→</span></button>
+          <button class="btn btn--lime" type="button" data-survey="formazione">Prenota una call <span class="arrow">→</span></button>
         </div>
       </article>
     </div>
@@ -851,7 +856,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
 
     <div class="section-cta">
       <p>Fa per te se vuoi imparare, ma non vuoi aspettare mesi per vedere i primi contenuti online.</p>
-      <button class="btn btn--lime" type="button" data-survey="affiancamento">Verifica se fa per te <span class="arrow">→</span></button>
+      <button class="btn btn--lime" type="button" data-survey="affiancamento">Prenota una call <span class="arrow">→</span></button>
     </div>
   </div>
 </section>
@@ -900,7 +905,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
 
     <div class="section-cta">
       <p style="color:var(--ink-soft)">Il prezzo dipende da volume, canali e servizi attivi. Dopo la call ricevi una proposta chiara, senza sorprese.</p>
-      <button class="btn btn--ink" type="button" data-survey="agenzia">Scopri il pacchetto giusto <span class="arrow">→</span></button>
+      <button class="btn btn--ink" type="button" data-survey="agenzia">Prenota una call <span class="arrow">→</span></button>
     </div>
   </div>
 </section>
@@ -945,7 +950,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
           <p>Nessun avatar: un problema reale, la costruzione in diretta e l'URL funzionante a fine video.</p>
         </div>
         <div class="cta-row">
-          <button class="btn btn--lime" type="button" data-survey="adv" data-magnet>Proponi il tuo tool <span class="arrow">→</span></button>
+          <button class="btn btn--lime" type="button" data-survey="adv" data-magnet>Prenota una call <span class="arrow">→</span></button>
           <!-- LINK: media kit PDF -->
           <a class="btn btn--ghost" href="#" data-link="media-kit">Media kit</a>
         </div>
@@ -1061,7 +1066,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     <div style="display:grid;gap:18px;align-content:start">
       <span class="eyebrow">Domande frequenti</span>
       <h2 class="h2" id="faq-title">Prima di <span class="accent">scriverci.</span></h2>
-      <div><button class="btn btn--ghost" type="button" data-survey="generale">Non trovi la risposta? Scrivici</button></div>
+      <div><button class="btn btn--ghost" type="button" data-survey="generale">Non trovi la risposta? Prenota una call</button></div>
     </div>
     <div>
       <details><summary>Non so quale servizio scegliere. Da dove parto?</summary><p>Rispondi alle quattro domande del questionario: ti suggeriamo il servizio più adatto in base al tempo che hai e a cosa vuoi ottenere. Poi decidi tu se fissare la call.</p></details>
@@ -1084,7 +1089,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     <h2 class="h1" id="final-title">Prima l'idea. <span class="accent">Poi gli strumenti.</span></h2>
     <p class="lead">Raccontaci da dove parti. In due minuti capiamo insieme quale servizio ti porta più lontano.</p>
     <div class="cta-row">
-      <button class="btn btn--lime" type="button" data-survey="generale" data-magnet>Trova il servizio giusto <span class="arrow">→</span></button>
+      <button class="btn btn--lime" type="button" data-survey="generale" data-magnet>Prenota una call <span class="arrow">→</span></button>
       <a class="btn btn--ghost" href="#formazione">Preferisco un corso</a>
     </div>
    </div>
@@ -1122,7 +1127,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
   <form class="survey-inner" id="svForm" novalidate>
     <div class="survey-top">
       <div class="survey-bar">
-        <span class="survey-kicker" id="sv-kicker">Trova il servizio giusto</span>
+        <span class="survey-kicker" id="sv-kicker">Prenota una call</span>
         <button class="survey-close" type="button" id="svClose" aria-label="Chiudi il questionario">×</button>
       </div>
       <div class="progress" aria-hidden="true"><i id="sv-progress"></i></div>
@@ -1147,7 +1152,8 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
   var CONFIG = {
     // Webhook in entrata di un Workflow GHL (trigger "Inbound Webhook"). Vuoto = nessun invio.
     ghlWebhookUrl: "https://services.leadconnectorhq.com/hooks/QDZvsEZK4V1jvvrMf1cx/webhook-trigger/62c6ec14-3198-4669-a83c-62279ea7d821",
-    // Link dei calendari GHL per servizio. Vuoto = la call viene proposta senza link diretto.
+    // Link del calendario GHL della call (basta "generale"; gli altri solo se vuoi calendari diversi per servizio).
+    // Vuoto = alla fine della survey compare "Ti scrivo io entro 24 ore".
     calendari: {
       generale: "", formazione: "", affiancamento: "", agenzia: "", adv: "", corsi: ""
     },
@@ -1240,7 +1246,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
   // Ogni opzione può dare punti ai servizi (solo survey "generale") e un tag per GHL.
   var SURVEYS = {
     generale: {
-      kicker: "Trova il servizio giusto",
+      kicker: "Prenota una call",
       steps: [
         { id: "profilo", q: "Chi sei?", type: "single", opts: [
           { l: "Freelance o professionista", s: { corsi: 1, formazione: 1, affiancamento: 2 } },
@@ -1362,6 +1368,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     var sv = SURVEYS[key] || SURVEYS.generale;
     state = { key: key, sv: sv, steps: sv.steps.concat([CONTACT_STEP]), i: 0, answers: {}, contact: {}, t0: Date.now() };
     document.getElementById("sv-kicker").textContent = sv.kicker;
+    dlg.classList.remove("survey--cal");
     render();
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
   }
@@ -1522,20 +1529,23 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     var cal = calendarUrl(rec);
     var isCourse = rec === "corsi";
     var html = '<div class="result">' +
-      '<h3 id="sv-q">Grazie, ' + esc(state.contact.nome) + ".</h3>" +
+      '<h3 id="sv-q">Grazie, ' + esc(state.contact.nome) + (cal ? ". Ora scegli giorno e ora." : ".") + "</h3>" +
       '<div class="rec"><small>' + (state.key === "generale" ? "Il servizio più adatto a te" : "La tua richiesta") + "</small><strong>" + esc(svc.nome) + "</strong><p>" + esc(svc.desc) + "</p></div>";
-    if (isCourse) {
-      html += "<p>Ti abbiamo scritto all'indirizzo " + esc(state.contact.email) + ". Intanto puoi dare un'occhiata ai corsi: se hai dubbi su quale scegliere, possiamo sentirci comunque.</p>";
+    if (cal) {
+      html += "<p>Ho già le tue risposte: nella call andiamo dritti al punto. Nome ed email sono già compilati.</p>" +
+        '<div class="cal-embed"><iframe src="' + esc(cal) + '" title="Prenota la call con Gianluca" id="gc-cal-' + Date.now() + '" scrolling="no"></iframe></div>';
     } else {
-      html += "<p>Ora fissa la call conoscitiva: abbiamo già le tue risposte, quindi andiamo dritti al punto.</p>";
+      html += "<p><b>Ti scrivo io entro 24 ore</b> all'indirizzo " + esc(state.contact.email) + " per fissare la call.</p>";
     }
-    html += '<div class="cta-row">';
-    if (cal && !isCourse) html += '<a class="btn btn--lime" href="' + esc(cal) + '" target="_blank" rel="noopener">Scegli giorno e ora <span class="arrow">→</span></a>';
-    else if (!isCourse) html += '<p class="small" style="margin:0;align-self:center"><b>Ti scrivo io entro 24 ore per fissare la call.</b></p>';
-    html += '<a class="btn btn--ghost" href="' + svc.ancora + '" id="sv-goto">' + (isCourse ? "Vai ai corsi" : "Rileggi il servizio") + "</a></div>";
-    html += "<details><summary>Dati inviati a GoHighLevel (anteprima per il setup)</summary><pre>" + esc(JSON.stringify(payload, null, 2)) + "</pre></details></div>";
+    html += '<div class="cta-row"><a class="btn btn--ghost" href="' + svc.ancora + '" id="sv-goto">' + (isCourse ? "Intanto guarda i corsi" : "Rileggi il servizio") + "</a></div></div>";
     body.innerHTML = html;
     btnNext.hidden = true;
+    if (cal) {
+      dlg.classList.add("survey--cal");
+      if (!document.querySelector('script[src*="form_embed.js"]')) {
+        var fe = document.createElement("script"); fe.src = "https://link.msgsndr.com/js/form_embed.js"; fe.async = true; document.body.appendChild(fe);
+      }
+    }
     var go = document.getElementById("sv-goto");
     if (go) go.addEventListener("click", closeSurvey);
     var h = document.getElementById("sv-q"); if (h) { h.tabIndex = -1; h.focus(); }
