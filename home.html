@@ -1384,6 +1384,11 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
   var SRC = (function () {
     var q = new URLSearchParams(location.search), o = {};
     ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (q.get(k)) o[k] = q.get(k).slice(0, 60); });
+    // Link brevi: gianlucontent.com/#ig (bio), #dm, #storie, #yt, #tt, #fb, #li, #mail
+    var CORTI = { ig: ["instagram", "bio"], dm: ["instagram", "dm"], storie: ["instagram", "storie"], yt: ["youtube", "descrizione"],
+      tt: ["tiktok", "bio"], fb: ["facebook", "bio"], li: ["linkedin", "profilo"], mail: ["email", "firma"] };
+    var hc = CORTI[location.hash.slice(1).toLowerCase()];
+    if (hc && !o.utm_source) { o.utm_source = hc[0]; o.utm_medium = hc[1]; }
     try {
       if (o.utm_source) sessionStorage.setItem("gc-src", JSON.stringify(o));
       else o = JSON.parse(sessionStorage.getItem("gc-src") || "{}");
@@ -1394,7 +1399,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     return o;
   })();
   // Link diretto alla prenotazione: gianlucontent.com/#call apre subito la survey
-  if (/^#(call|prenota)$/i.test(location.hash)) {
+  if (/^#(call|prenota|ig|dm|storie|yt|tt|fb|li|mail)$/i.test(location.hash)) {
     setTimeout(function () { openSurvey("generale"); }, 600);
   }
   document.getElementById("svClose").addEventListener("click", closeSurvey);
