@@ -621,13 +621,17 @@ details p { padding: 0 0 22px; color: var(--muted); max-width: 62ch; }
 }
 .field textarea { min-height: 110px; resize: vertical; }
 .fields-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media (max-width: 520px) { .fields-2 { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .fields-2 { grid-template-columns: 1fr; } .fields-2.keep2 { grid-template-columns: 1fr 1fr; gap: 10px; } .survey-body .field input { min-height: 46px; padding: 11px 12px; } .survey-body { gap: 14px; } }
 .consent { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.45; align-items: start; cursor: pointer; }
+.privacy-note { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; }
+.privacy-note a, .consent a { color: var(--lavender); }
+.cal-sub { color: var(--muted); margin: -8px 0 0; font-size: 15px; }
 .consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--lime); }
 .err { color: #FFB38A; font-size: 14px; min-height: 1em; }
 .survey-foot { padding: 16px 22px 20px; display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line-dark); }
 .survey-foot .btn { min-height: 48px; }
 .result { display: grid; gap: 16px; }
+.survey-body h3:focus { outline: none; }
 .result .rec { background: var(--ink); border: 1px solid var(--line-dark); border-radius: var(--r-card); padding: 20px; display: grid; gap: 8px; }
 .result .rec small { font-family: var(--f-display); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--lime); }
 .result .rec strong { font-family: var(--f-display); font-size: 30px; font-weight: 840; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
@@ -711,9 +715,9 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       </div>
     </div>
     <div class="proof-strip" aria-label="GianluContent in numeri">
-      <div class="proof"><b data-count="11">11</b><span>startup e tool AI che mi hanno affidato un lancio</span></div>
-      <div class="proof"><b data-count="22">22</b><span>corsi pratici nell'area riservata</span></div>
-      <div class="proof"><b data-count="2200" data-suffix="+">2.200+</b><span>iscrizioni ai corsi GianluContent</span></div>
+      <div class="proof"><b data-count="200" data-prefix="+">+200</b><span>collaborazioni con startup e tool AI</span></div>
+      <div class="proof"><b data-count="250000" data-prefix="+">+250.000</b><span>follower sui miei canali social</span></div>
+      <div class="proof"><b data-count="2500" data-prefix="+">+2.500</b><span>freelance e imprenditori formati</span></div>
     </div>
   </div>
 </section>
@@ -1005,7 +1009,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       <p>Con GianluContent ho costruito un'area riservata con 22 corsi, collaboro con startup AI internazionali e seguo aziende e professionisti che vogliono usare l'AI per comunicare meglio e vendere di più. Il mio team si occupa di script, avatar, montaggio e automazioni, così ogni progetto arriva fino in fondo.</p>
       <div class="facts">
         <div><b>22</b><span>corsi pubblicati nell'area riservata</span></div>
-        <div><b>11</b><span>brand AI promossi sui miei canali</span></div>
+        <div><b>+200</b><span>collaborazioni con startup e tool AI</span></div>
         <div><b>260</b><span>video AI prodotti per un solo cliente</span></div>
         <div><b>4</b><span>canali: YouTube, Instagram, TikTok, Facebook</span></div>
       </div>
@@ -1044,7 +1048,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       </article>
       <article class="case">
         <div class="meta"><span class="svc">ADV</span><span>Startup e tool AI</span></div>
-        <div class="big">11 brand<small>AI che hanno scelto i miei contenuti</small></div>
+        <div class="big">+200<small>collaborazioni con startup e tool AI</small></div>
         <p>Higgsfield, CapCut, Gamma, Dreamina, Pollo.ai, Emergent, SkyWork e altri: contenuti sponsorizzati su Instagram, TikTok, YouTube e Facebook, dal brief alla pubblicazione.</p>
       </article>
       <article class="case">
@@ -1357,7 +1361,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     }
   };
 
-  var CONTACT_STEP = { id: "contatti", q: "Dove ti ricontattiamo?", type: "contact" };
+  var CONTACT_STEP = { id: "contatti", q: "A chi intestiamo la call?", type: "contact" };
 
   var dlg = document.getElementById("survey");
   var form = document.getElementById("svForm");
@@ -1429,19 +1433,18 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       html += '<div class="field"><label for="sv-' + st.id + '">Risposta</label><input id="sv-' + st.id + '" type="text" placeholder="' + esc(st.ph || "") + '" value="' + esc(state.answers[st.id] || "") + '"></div>';
     } else if (st.type === "contact") {
       var c = state.contact;
-      html += '<div class="fields-2"><div class="field"><label for="sv-nome">Nome</label><input id="sv-nome" type="text" autocomplete="given-name" value="' + esc(c.nome || "") + '"></div>' +
+      html += '<div class="fields-2 keep2"><div class="field"><label for="sv-nome">Nome</label><input id="sv-nome" type="text" autocomplete="given-name" value="' + esc(c.nome || "") + '"></div>' +
         '<div class="field"><label for="sv-cognome">Cognome</label><input id="sv-cognome" type="text" autocomplete="family-name" value="' + esc(c.cognome || "") + '"></div></div>' +
-        '<div class="fields-2"><div class="field"><label for="sv-email">Email</label><input id="sv-email" type="email" autocomplete="email" value="' + esc(c.email || "") + '"></div>' +
-        '<div class="field"><label for="sv-tel">Telefono</label><input id="sv-tel" type="tel" autocomplete="tel" placeholder="333 123 4567" value="' + esc(c.telefono || "") + '"></div></div>' +
-        '<div class="field"><label for="sv-link">Sito o profilo social (facoltativo)</label><input id="sv-link" type="text" placeholder="instagram.com/..." value="' + esc(c.link || "") + '"></div>' +
+        '<div class="field"><label for="sv-email">Email</label><input id="sv-email" type="email" autocomplete="email" value="' + esc(c.email || "") + '"></div>' +
+        '<div class="fields-2 keep2"><div class="field"><label for="sv-tel">Telefono</label><input id="sv-tel" type="tel" autocomplete="tel" placeholder="333 123 4567" value="' + esc(c.telefono || "") + '"></div>' +
+        '<div class="field"><label for="sv-link">Sito o social</label><input id="sv-link" type="text" placeholder="facoltativo" value="' + esc(c.link || "") + '"></div></div>' +
         '<div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" id="sv-hp" tabindex="-1" autocomplete="off"></label></div>' +
-        '<div class="field"><label for="sv-note">Vuoi aggiungere qualcosa? (facoltativo)</label><textarea id="sv-note">' + esc(c.note || "") + "</textarea></div>" +
-        '<label class="consent"><input type="checkbox" id="sv-privacy"' + (c.privacy ? " checked" : "") + '><span>Ho letto la <a href="' + esc(CONFIG.link.privacy || "#") + '" target="_blank" rel="noopener">privacy policy</a> e acconsento a essere ricontattato per questa richiesta.</span></label>' +
-        '<label class="consent"><input type="checkbox" id="sv-mkt"' + (c.marketing ? " checked" : "") + '><span>Voglio ricevere anche novità, guide e offerte di GianluContent (facoltativo).</span></label>';
+        '<label class="consent"><input type="checkbox" id="sv-mkt"' + (c.marketing ? " checked" : "") + '><span>Voglio ricevere anche novità, guide e offerte di GianluContent (facoltativo).</span></label>' +
+        '<p class="privacy-note">Proseguendo usiamo i tuoi dati solo per organizzare la call, come spiegato nella <a href="' + esc(CONFIG.link.privacy || "#") + '" target="_blank" rel="noopener">privacy policy</a>.</p>';
     }
     html += '<p class="err" id="sv-err" role="alert"></p>';
     body.innerHTML = html;
-    btnNext.innerHTML = state.i === total - 1 ? 'Invia e vedi il risultato <span class="arrow">→</span>' : 'Avanti <span class="arrow">→</span>';
+    btnNext.innerHTML = state.i === total - 1 ? 'Scegli l\'orario <span class="arrow">→</span>' : 'Avanti <span class="arrow">→</span>';
     btnNext.hidden = false;
     var first = body.querySelector("input, textarea");
     if (first) setTimeout(function () { first.focus(); }, 30);
@@ -1470,8 +1473,8 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
         telefono: document.getElementById("sv-tel").value.trim(),
         link: document.getElementById("sv-link").value.trim(),
         hp: (document.getElementById("sv-hp") || {}).value || "",
-        note: document.getElementById("sv-note").value.trim(),
-        privacy: document.getElementById("sv-privacy").checked,
+        note: "",
+        privacy: true,
         marketing: document.getElementById("sv-mkt").checked
       };
       state.contact = c;
@@ -1479,7 +1482,6 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       if (!c.cognome) { err.textContent = "Inserisci anche il cognome."; return false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) { err.textContent = "Controlla l'email: sembra incompleta."; return false; }
       if (c.telefono.replace(/\D/g, "").length < 8) { err.textContent = "Inserisci il telefono: ci serve per la call."; return false; }
-      if (!c.privacy) { err.textContent = "Per ricontattarti ci serve il consenso alla privacy policy."; return false; }
     }
     return true;
   }
@@ -1559,7 +1561,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     nome = nome.charAt(0).toUpperCase() + nome.slice(1);
     var html = '<div class="result">';
     if (cal) {
-      html += '<h3 id="sv-q">Ultimo passo' + (nome ? ", " + esc(nome) : "") + ": scegli giorno e ora.</h3>" +
+      html += '<h3 id="sv-q">Ultimo passo' + (nome ? ", " + esc(nome) : "") + ": scegli giorno e ora.</h3><p class=\"cal-sub\">Call gratuita di 30 minuti.</p>" +
         '<div class="cal-embed"><iframe src="' + esc(cal) + '" title="Prenota la call con Gianluca" allow="payment" id="' + esc(cal.split("?")[0].split("/").pop()) + "_" + Date.now() + '" scrolling="no"></iframe></div>';
     } else {
       html += '<h3 id="sv-q">Grazie' + (nome ? ", " + esc(nome) : "") + ".</h3><p><b>Ti scrivo io entro 24 ore</b> all'indirizzo " + esc(state.contact.email) + " per fissare la call.</p>";
@@ -1569,6 +1571,25 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     btnNext.hidden = true;
     if (cal) {
       dlg.classList.add("survey--cal");
+      // Quando il calendario cambia passaggio (orario -> conferma) riporta la vista all'inizio del calendario
+      if (!window.__gcCalScroll) {
+        window.__gcCalScroll = true;
+        var lastH = 0, resizes = 0;
+        window.addEventListener("message", function (ev) {
+          if (!/leadconnectorhq|msgsndr|gohighlevel/.test(ev.origin || "")) return;
+          var fr = body.querySelector(".cal-embed iframe");
+          if (!fr || !dlg.open) return;
+          setTimeout(function () {
+            var h = fr.getBoundingClientRect().height;
+            if (Math.abs(h - lastH) > 40) {
+              resizes++;
+              var top = fr.getBoundingClientRect().top - body.getBoundingClientRect().top;
+              if (resizes > 1 && top < 0) body.scrollTo({ top: Math.max(0, body.scrollTop + top - 8), behavior: "smooth" });
+            }
+            lastH = h;
+          }, 120);
+        });
+      }
       if (!document.querySelector('script[src*="form_embed.js"]')) {
         var fe = document.createElement("script"); fe.src = "https://link.msgsndr.com/js/form_embed.js"; fe.async = true; document.body.appendChild(fe);
       }
@@ -1652,10 +1673,10 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       onReveal("section:not(.hero) .h2, .final .h1, section:not(.hero) .lead, .stop, .deliver > div, .plan, .included > *, .case, .testi, .courses li, .steps li, .flow li, .adv-example, .two-col > .panel, details, .facts > div, .figure .frame, section:not(.hero) .photo--img", fadeIn);
       var fmtR = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
       document.querySelectorAll("[data-count]").forEach(function (el, i) {
-        var end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", o = { v: 0 };
-        el.textContent = "0" + suf;
+        var end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", pre = el.getAttribute("data-prefix") || "", o = { v: 0 };
+        el.textContent = pre + "0" + suf;
         gsap.to(o, { v: end, duration: 1.6, ease: "power2.out", delay: 0.3 + i * 0.1,
-          onUpdate: function () { el.textContent = fmtR(o.v) + suf; }, onComplete: function () { el.textContent = fmtR(end) + suf; } });
+          onUpdate: function () { el.textContent = pre + fmtR(o.v) + suf; }, onComplete: function () { el.textContent = pre + fmtR(end) + suf; } });
       });
       return;
     }
@@ -1677,10 +1698,10 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       /* --- Numeri (CountUp) --- */
       var fmt = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
       document.querySelectorAll("[data-count]").forEach(function (el, i) {
-        var end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", o = { v: 0 };
-        el.textContent = "0" + suf;
+        var end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "", pre = el.getAttribute("data-prefix") || "", o = { v: 0 };
+        el.textContent = pre + "0" + suf;
         gsap.to(o, { v: end, duration: 1.8 + i * 0.2, ease: "expo.out", delay: 0.9 + i * 0.12,
-          onUpdate: function () { el.textContent = fmt(o.v) + suf; }, onComplete: function () { el.textContent = fmt(end) + suf; } });
+          onUpdate: function () { el.textContent = pre + fmt(o.v) + suf; }, onComplete: function () { el.textContent = pre + fmt(end) + suf; } });
       });
 
       /* --- Titoli di sezione: righe che salgono --- */
