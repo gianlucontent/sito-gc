@@ -1545,21 +1545,19 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
 
   function renderResult() {
     var rec = recommend();
-    var svc = SERVIZI[rec];
     var payload = buildPayload(rec);
     send(payload);
     var cal = calendarUrl(rec);
-    var isCourse = rec === "corsi";
-    var html = '<div class="result">' +
-      '<h3 id="sv-q">Grazie, ' + esc(state.contact.nome) + (cal ? ". Ora scegli giorno e ora." : ".") + "</h3>" +
-      '<div class="rec"><small>' + (state.key === "generale" ? "Il servizio più adatto a te" : "La tua richiesta") + "</small><strong>" + esc(svc.nome) + "</strong><p>" + esc(svc.desc) + "</p></div>";
+    var nome = String(state.contact.nome || "").trim().split(/\s+/)[0] || "";
+    nome = nome.charAt(0).toUpperCase() + nome.slice(1);
+    var html = '<div class="result">';
     if (cal) {
-      html += "<p>Ho già le tue risposte: nella call andiamo dritti al punto. Nome ed email sono già compilati.</p>" +
+      html += '<h3 id="sv-q">Ultimo passo' + (nome ? ", " + esc(nome) : "") + ": scegli giorno e ora.</h3>" +
         '<div class="cal-embed"><iframe src="' + esc(cal) + '" title="Prenota la call con Gianluca" allow="payment" id="' + esc(cal.split("?")[0].split("/").pop()) + "_" + Date.now() + '" scrolling="no"></iframe></div>';
     } else {
-      html += "<p><b>Ti scrivo io entro 24 ore</b> all'indirizzo " + esc(state.contact.email) + " per fissare la call.</p>";
+      html += '<h3 id="sv-q">Grazie' + (nome ? ", " + esc(nome) : "") + ".</h3><p><b>Ti scrivo io entro 24 ore</b> all'indirizzo " + esc(state.contact.email) + " per fissare la call.</p>";
     }
-    html += '<div class="cta-row"><a class="btn btn--ghost" href="' + svc.ancora + '" id="sv-goto">' + (isCourse ? "Intanto guarda i corsi" : "Rileggi il servizio") + "</a></div></div>";
+    html += "</div>";
     body.innerHTML = html;
     btnNext.hidden = true;
     if (cal) {
