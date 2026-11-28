@@ -1432,7 +1432,7 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       html += '<div class="fields-2"><div class="field"><label for="sv-nome">Nome</label><input id="sv-nome" type="text" autocomplete="given-name" value="' + esc(c.nome || "") + '"></div>' +
         '<div class="field"><label for="sv-cognome">Cognome</label><input id="sv-cognome" type="text" autocomplete="family-name" value="' + esc(c.cognome || "") + '"></div></div>' +
         '<div class="fields-2"><div class="field"><label for="sv-email">Email</label><input id="sv-email" type="email" autocomplete="email" value="' + esc(c.email || "") + '"></div>' +
-        '<div class="field"><label for="sv-tel">Telefono</label><input id="sv-tel" type="tel" autocomplete="tel" value="' + esc(c.telefono || "") + '"></div></div>' +
+        '<div class="field"><label for="sv-tel">Telefono</label><input id="sv-tel" type="tel" autocomplete="tel" placeholder="333 123 4567" value="' + esc(c.telefono || "") + '"></div></div>' +
         '<div class="field"><label for="sv-link">Sito o profilo social (facoltativo)</label><input id="sv-link" type="text" placeholder="instagram.com/..." value="' + esc(c.link || "") + '"></div>' +
         '<div class="hp" aria-hidden="true"><label>Lascia vuoto <input type="text" id="sv-hp" tabindex="-1" autocomplete="off"></label></div>' +
         '<div class="field"><label for="sv-note">Vuoi aggiungere qualcosa? (facoltativo)</label><textarea id="sv-note">' + esc(c.note || "") + "</textarea></div>" +
@@ -1476,7 +1476,9 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
       };
       state.contact = c;
       if (!c.nome) { err.textContent = "Inserisci il tuo nome."; return false; }
+      if (!c.cognome) { err.textContent = "Inserisci anche il cognome."; return false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email)) { err.textContent = "Controlla l'email: sembra incompleta."; return false; }
+      if (c.telefono.replace(/\D/g, "").length < 8) { err.textContent = "Inserisci il telefono: ci serve per la call."; return false; }
       if (!c.privacy) { err.textContent = "Per ricontattarti ci serve il consenso alla privacy policy."; return false; }
     }
     return true;
