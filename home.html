@@ -1377,6 +1377,23 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
   document.querySelectorAll("[data-survey]").forEach(function (b) {
     b.addEventListener("click", function () { openSurvey(b.getAttribute("data-survey")); });
   });
+  // Provenienza della visita (link della bio, DM, storie...): ?utm_source=instagram&utm_medium=bio
+  var SRC = (function () {
+    var q = new URLSearchParams(location.search), o = {};
+    ["utm_source", "utm_medium", "utm_campaign"].forEach(function (k) { if (q.get(k)) o[k] = q.get(k).slice(0, 60); });
+    try {
+      if (o.utm_source) sessionStorage.setItem("gc-src", JSON.stringify(o));
+      else o = JSON.parse(sessionStorage.getItem("gc-src") || "{}");
+    } catch (e) {}
+    var ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : ""; } catch (e) {}
+    if (ref === location.hostname.replace(/^www\./, "")) ref = "";
+    o.fonte = o.utm_source ? o.utm_source + (o.utm_medium ? "-" + o.utm_medium : "") : (ref || "diretto");
+    return o;
+  })();
+  // Link diretto alla prenotazione: gianlucontent.com/#call apre subito la survey
+  if (/^#(call|prenota)$/i.test(location.hash)) {
+    setTimeout(function () { openSurvey("generale"); }, 600);
+  }
   document.getElementById("svClose").addEventListener("click", closeSurvey);
   dlg.addEventListener("click", function (e) { if (e.target === dlg) closeSurvey(); });
 
@@ -1474,11 +1491,13 @@ body { background: var(--ink) !important; overflow-x: clip !important; overflow-
     if (state.answers.budget) tags.push("budget-" + slug(state.answers.budget));
     if (state.answers.quando || state.answers.tempi) tags.push("tempi-" + slug(state.answers.quando || state.answers.tempi));
     if (state.contact.marketing) tags.push("newsletter-si");
+    tags.push("fonte-" + slug(SRC.fonte));
     return {
       first_name: state.contact.nome, last_name: state.contact.cognome, email: state.contact.email, phone: state.contact.telefono,
       website: state.contact.link, note: state.contact.note,
       consenso_privacy: state.contact.privacy, consenso_marketing: state.contact.marketing,
       survey: state.key, servizio_consigliato: rec, risposte: state.answers, tags: tags,
+      fonte: SRC.fonte, utm_source: SRC.utm_source || "", utm_medium: SRC.utm_medium || "", utm_campaign: SRC.utm_campaign || "",
       pagina: location.href, inviato_il: new Date().toISOString()
     };
   }
